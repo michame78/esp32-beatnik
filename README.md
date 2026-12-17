@@ -6,7 +6,11 @@ Beatnik se směje, špulí pusu, občas vyplázne jazyk a ve spánku mu u nosu r
 
 **[Začít se stavbou](docs/stavba.md)** · **[Stáhnout celý projekt](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)** · [Tisk na A1](EasyPrint/README.md) · [Firmware](firmware/README.md) · [English guide](docs/english.md)
 
-> **Stav prototypu:** Oba tvary hlavy prošly digitální kontrolou a všech šest projektů pro A1 se podařilo naslicovat. Firmware prošel testy na PC a překladem pro C3. Fyzický tisk, montáž a obraz na skutečném displeji čekají na ověření. Animace nahoře používá CAD a vykreslovací kód firmwaru se zkrácenými intervaly. [Statický obrázek](docs/beatnik.png)
+### [Mini 06 – jednobarevný zkušební tisk pro A1](Mini06/README.md)
+
+Kulatá PCB Ø 39,5 mm, stávající kabely Dupont, pět dílů na jedné podložce. [Stáhnout 3MF](https://github.com/michame78/esp32-beatnik/raw/refs/heads/main/Mini06/Mini06-A1-Mono.3mf) · [Srovnání velikosti](Mini06/Mini06.png) · [Montáž](Mini06/README.md#složení)
+
+> První tisk Easy Print 05 ukázal, že piny C3 překážejí v držáku a displej potřebuje jištění. Mini 06 proto používá otevřený držák a přišroubovaný kroužek. Slicování Mini prošlo, fyzická montáž se teprve ověří. Níže je původní Easy Print 05 pro dvě varianty desky. [Statický obrázek](docs/beatnik.png)
 
 ## Co potřebuješ na první večer
 
