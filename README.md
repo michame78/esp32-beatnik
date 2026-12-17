@@ -1,4 +1,4 @@
-# Beatnik C3 • Studio 01
+# Beatnik C3 • Studio 02
 
 ![CAD](Beatnik.png)
 

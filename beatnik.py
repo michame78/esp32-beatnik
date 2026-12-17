@@ -12,13 +12,14 @@ N=96
 def b(x,y,z,a,d,h):return M.cube((a,d,h),True).translate((x,y,z))
 def c(x,y,z,r,h):return M.cylinder(h,r,quality=N).translate((x,y,z))
 def rr(w,h,r,z,t):return M.batch_hull([c(i*(w/2-r),j*(h/2-r),z,r,t) for i in [-1,1] for j in [-1,1]])
-def ball(a,d,h):return M.sphere(1,48).scale((a,d,h))
+def ball(a,d,h):return M.sphere(1,72).scale((a,d,h))
 parts={}
 def add(k,m,col,rot=(0,0,0)):parts[k]=(m,col,rot)
-red='#eb4936';ink='#25293c';gold='#ffa629';milk='#ffedcd'
+red='#dc3026';ink='#22232b';gold='#393943';milk='#fff2dc'
+hood='#b9211e';glass='#0c1018'
 # Rounded helmet, flattened ear pads and seat
-cut=b(0,5,20,62,68,60)
-outer=M.batch_hull([c(0,0,0,30.5,1),c(0,0,3,33.5,37)])^cut
+cut=b(0,7,20,62,72,60)
+outer=M.batch_hull([c(0,0,0,30.5,.4),c(0,0,2.4,32.9,1),c(0,0,6,34.4,1),c(0,0,12,35,17),c(0,0,34,34.4,1),c(0,0,39,33.5,1)])^cut
 inner=c(0,0,2.4,31,40)^b(0,6,20,57,65,60)
 wire=b(0,-29,13,9,10,5)
 body=outer-inner-c(0,0,-1,WINDOW/2,5)-wire
@@ -37,42 +38,52 @@ def guide(square):
  if square:return (b(0,0,4.3,40,48.5,4.2)-b(0,0,4,36.8,45.3,6))-b(0,-23,4,29,6,8)
  r=LCD/2+.4
  return (c(0,0,2.2,r+1.6,4.2)-c(0,0,2,r,5))-b(0,-20,5,28,18,8)
-add('01A_helma_kruh',body+guide(False),red)
+add('01A_helma_kruh',body+guide(False),milk)
 add('02_zada',lid,ink,(180,0,0))
 # ivory lip, dark glass surround
-add('03_lem',c(0,0,-1.8,25.8,1.8)-c(0,0,-2,23.2,3),milk)
-add('04_maska',M.batch_hull([c(0,0,-3,21.5,1),c(0,0,-1.4,22.95,1.4)])-c(0,0,-4,WINDOW/2,5),ink,(180,0,0))
-band=(c(0,0,15,37,11)-c(0,0,14,33.5,13))^b(0,34,20,90,40,30)
+def profile(stations):
+ return M.batch_hull([c(0,0,z,r,.1) for z,r in stations])
+# Low dome printed broad base down; the center of the visor stays open.
+bead=profile([(-2.2,28.2),(-1.6,29.3),(-.1,30)])-c(0,0,-3,27,4)
+add('03_lem',bead,milk,(180,0,0))
+visor=profile([(-5.3,18.3),(-5,21),(-4,24),(-2.3,26),(-.1,26.8)])-c(0,0,-6,WINDOW/2,7)
+add('04_maska',visor,glass,(180,0,0))
+band=(c(0,0,15,39,11)-c(0,0,14,35,13))^b(0,37,20,90,40,30)
 add('05_most',band,ink)
 # seated sweatshirt with a removable head, cable route and accessory bay
 H=M.batch_hull
 def e(x,y,z,a,d,h):return ball(a,d,h).translate((x,y,z))
-flat=b(0,-46.5,22,90,35,60)
-coat=H([e(0,-53,21,24,14,20),e(0,-38,22,20,12,17)])
-coat+=e(0,-33,21,25,7.5,20)
-coat+=e(0,-48,5,14,8,5)
+flat=b(0,-48.5,22,90,39,60)
+# Seated body, oversized hood folded in two layers and a kangaroo pocket.
+coat=H([e(0,-57,22,24,15,22),e(0,-40,21,21,13,17)])
+coat+=e(0,-34,22,29,9,24)
+coat+=e(0,-38,22,26,6,22)
+coat+=H([e(0,-55,2,15,5,4),e(0,-48,3,10,3.8,4)])
 for i in [-1,1]:
- coat+=H([e(i*20,-41,19,7,9,10),e(i*21,-51,12,8,8,10)])
- coat+=e(i*20,-53,8,7.5,7,8)
- coat+=e(i*12,-56,9,11.8,10,15)
- # drawcords
- coat+=H([e(i*5,-34,2,1.35,1.35,1.35),e(i*7,-44,3,1.35,1.35,1.35)])
- coat+=e(i*7,-44,3,1.95,2.5,1.95)
+ coat+=H([e(i*22,-42,20,8.5,10,11),e(i*23,-54,9,9,8,10)])
+ coat+=e(i*21,-55,5,8,7.8,9)
+ coat+=e(i*12,-59,9,12,12,15)
+ # Compressed sleeve seam and inset hand opening.
+ coat-=H([e(i*29,-51,3,1.1,1.1,1.1),e(i*23,-48,0,1.15,1.15,1.15)])
+ # Neck fold running from shoulder to centre.
+ coat+=H([e(i*16,-34,5,4,4,5),e(i*4,-38,1.5,4,3.6,3.9)])
 coat=(coat^flat)-b(0,-41,22,32,28,14)-b(0,-34,14,9,14,7)
 for i,s in [(-1,'L'),(1,'P')]:
  def side(m):return m.rotate((0,i*90,0)).translate((31*i,0,20.5))
- cup=H([c(0,0,0,11.6,1),c(0,0,3,14,5),c(0,0,8,12,2)])
+ pad=profile([(0,14),(1.6,15.6),(3,16.2),(5,16),(5.9,15)])
+ cup=pad+profile([(5.8,14),(7.7,15.8),(10,15.8),(12,14.4),(12.9,12)])
  add('06_musle_'+s,side(cup),ink,(0,-90*i,0))
- cap=c(0,0,10,9.6,1.8)
- for x,h in [(-5,5),(-2.5,10),(0,14),(2.5,8),(5,4)]:cap-=b(x,0,11.6,1.35,h,1.5)
+ cap=profile([(13,10.8),(14,10.8),(14.6,9.8)])
+ for x,h in [(-5,4),(-2.5,9),(0,14),(2.5,7),(5,4)]:cap-=b(x,0,14.5,1.32,h,1.4)
  add('07_beat_'+s,side(cap),gold,(0,-90*i,0))
- shoe=(e(i*12,-55,0,10.8,12,13)^b(i*12,-49,-4,24,30,16))
- shoe=shoe^b(0,-50,0,60,40,18)
- coat-=b(i*12,-55,-6,22,24,20)
- add('08_teniska_'+s,shoe,ink,(180,0,0))
- sole=rr(15,15,7,-11,2).translate((i*12,-55,0))
- for yy in [-59,-55,-51]:sole-=b(i*12,yy,-11,9,1.4,1.6)
- add('09_vzorek_'+s,sole,milk,(180,0,0))
+ # Rounded booties with a recessed tonal sole, no contrasting sneakers.
+ shoe=e(i*12,-58,-1,11.3,12.7,16)^b(i*12,-51,-4,24,34,16)
+ shoe=shoe^b(0,-50,0,60,44,24)
+ coat-=b(i*12,-57,-6,23,26,20)
+ add('08_teniska_'+s,shoe,red,(180,0,0))
+ sole=profile([(-14.2,6.3),(-13.7,7.2),(-12.1,7.9)]).translate((i*12,-58,0))
+ for yy in [-61,-58,-55]:sole-=b(i*12,yy,-14,8,1.1,1.3)
+ add('09_vzorek_'+s,sole,hood,(180,0,0))
 add('10_mikina',coat,red,(-90,0,0))
 usb=lid^b(0,-11,32,W+6,16,32)
 def coupon(sq):return ((b(0,0,1.2,40,48.5,2.4) if sq else c(0,0,0,LCD/2+2,2.4))-c(0,0,-1,WINDOW/2,5))+guide(sq)
@@ -87,7 +98,7 @@ if __name__=='__main__':
  assert (square^b(0,0,5.4,36,44.5,6)).volume()<.001
  for k,(m,*_) in parts.items():
   if not k.startswith('01'):assert (m^square).volume()<.001,k
- parts['01B_helma_obdelnik']=(square,red,(0,0,0))
+ parts['01B_helma_obdelnik']=(square,milk,(0,0,0))
  for k,(m,col,rot) in dict(parts,test_A=(coupon(False),red,(0,0,0)),test_B=(coupon(True),red,(0,0,0)),test_USB=(usb,ink,(180,0,0))).items():
   a=mesh(m.rotate(rot));a.apply_translation(-a.bounds[0]);f=P/(k+'.stl');a.export(f);t=tm.load(f);print(k,t.is_volume,t.body_count,t.extents.round(2));assert t.is_volume and t.body_count==1
  print('XYZ',tm.util.concatenate([mesh(v[0]) for v in parts.values()]).extents)
