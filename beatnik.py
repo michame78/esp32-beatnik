@@ -72,7 +72,9 @@ for i,s in [(-1,'L'),(1,'P')]:
  def side(m):return m.rotate((0,i*90,0)).translate((31*i,0,20.5))
  pad=profile([(0,14),(1.6,15.6),(3,16.2),(5,16),(5.9,15)])
  cup=pad+profile([(5.8,14),(7.7,15.8),(10,15.8),(12,14.4),(12.9,12)])
- add('06_musle_'+s,side(cup),ink,(0,-90*i,0))
+ # Integrated yoke, slight assembly clearance below headband
+ yoke=rr(8,9,2,1.3,5.3).translate((0,12.3,0))
+ add('06_musle_'+s,side(cup+yoke),ink,(0,-90*i,0))
  cap=profile([(13,10.8),(14,10.8),(14.6,9.8)])
  for x,h in [(-5,4),(-2.5,9),(0,14),(2.5,7),(5,4)]:cap-=b(x,0,14.5,1.32,h,1.4)
  add('07_beat_'+s,side(cap),gold,(0,-90*i,0))
@@ -82,7 +84,9 @@ for i,s in [(-1,'L'),(1,'P')]:
  coat-=b(i*12,-57,-6,23,26,20)
  add('08_teniska_'+s,shoe,red,(180,0,0))
  sole=profile([(-14.2,6.3),(-13.7,7.2),(-12.1,7.9)]).translate((i*12,-58,0))
- for yy in [-61,-58,-55]:sole-=b(i*12,yy,-14,8,1.1,1.3)
+ # Tonal paw: one metatarsal pad and three toes recessed into the sole
+ sole-=rr(7.5,4.6,2.25,-15,1.7).translate((i*12,-60.1,0))
+ for x in [-3.35,0,3.35]:sole-=c(i*12+x,-54.4 if not x else -55.55,-15,1.4,1.7)
  add('09_vzorek_'+s,sole,hood,(180,0,0))
 add('10_mikina',coat,red,(-90,0,0))
 usb=lid^b(0,-11,32,W+6,16,32)
