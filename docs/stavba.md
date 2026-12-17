@@ -15,7 +15,7 @@ Začni elektronikou položenou na nevodivé podložce. Když se oči zobrazí sp
 | 4 | Samořezné šrouby do plastu cca 2 × 8 mm | Otvory Ø 1,7 mm. Typ závitu ověř na vzorku, nepoužívej sílu. |
 | dle potřeby | PLA, tenká izolační a oboustranná páska, pružné lepidlo | Krémová, grafitová a červená jsou návrh barev. Mechanika nezávisí na barvě. |
 
-Hodí se posuvné měřítko, páječka, multimetr, malý šroubovák a kleštičky na podpěry. Senzor, reproduktor, karta microSD ani baterie nejsou pro Eyes 0.2 potřeba.
+Hodí se posuvné měřítko, páječka, multimetr, malý šroubovák a kleštičky na podpěry. Senzor, reproduktor, karta microSD ani baterie nejsou pro Eyes 0.3 potřeba.
 
 ## 1. Zapoj sedm signálů
 
@@ -77,7 +77,7 @@ Na elektroniku používej pouze vhodné izolační materiály. Nelep sklo ani za
 | Podsvícení svítí, obraz chybí | Zkontroluj zvlášť GPIO 3 a 4, pak CS, DC a RES. Ověř, že řadič je skutečně GC9A01. |
 | Oči jsou vzhůru nohama | Změň `setRotation(0)` na `setRotation(2)` a nahraj znovu. Pro čtvrtotáčky použij 1 nebo 3. |
 | Jantarová je modrá | Porovnej `rgb_order` s dokumentací konkrétního panelu. Neměň současně pořadí barev i inverzi. |
-| BOOT zdánlivě nic nedělá | Z AUTO se přepne na Chill. Pokud už Chill vidíš, zkus ještě jeden krátký stisk. |
+| BOOT zdánlivě nic nedělá | Krátce stiskni a uvolni pro další výraz. Podržením 0,9 s obnovíš AUTO. |
 | Vše funguje jen s otevřeným víkem | Zkontroluj skřípnutý kabel, zasunutí USB a tlak na modul. Víko nedotahuj šrouby proti odporu. |
 
 Jde o diagnostické tipy, ne o soupis ověřených závad. Pro [hlášení problému](https://github.com/michame78/esp32-beatnik/issues/new) přidej variantu, fotku zapojení bez soukromých údajů a přesný krok, ve kterém se výsledek odlišuje.

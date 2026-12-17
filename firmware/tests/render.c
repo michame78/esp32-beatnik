@@ -3,7 +3,7 @@
 int main(void) {
   FILE *fp=fopen("eyes.raw","wb");
   if(!fp) return 1;
-  for(int m=0;m<8;m++) {
+  for(int m=0;m<MOODS;m++) {
     Face f=pose(0,m);
     for(int y=0;y<240;y++) for(int x=0;x<240;x++) {
       uint16_t p=pixel(f,x,y);

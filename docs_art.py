@@ -16,27 +16,29 @@ d=ImageDraw.Draw(base);d.ellipse((118,572,558,613),fill='#0a111c')
 base.paste(model,(20,-4),model)
 label(d,702,81,'ESP32-C3    /    GC9A01    /    3D PRINT',24,gold,True)
 label(d,692,132,'Beatnik',133,cream,True)
-label(d,705,313,'Pět dílů. Osm výrazů.',43,'#ffffff',True)
-label(d,707,383,'Easy Print 05    +    Eyes 0.2',30,soft)
+label(d,705,313,'Pět dílů. 20 výrazů.',43,'#ffffff',True)
+label(d,707,383,'Easy Print 05    +    Eyes 0.3',30,soft)
 d.line((706,468,1288,468),fill='#405063',width=2)
 label(d,706,503,'DEMO',23,soft,True)
-names=['CHILL','HAPPY','CURIOUS','FOCUS','SLEEP','PLAYFUL','SURPRISE','HEARTS']
+names=['CHILL', 'HAPPY', 'CURIOUS', 'FOCUS', 'SLEEP', 'PLAYFUL', 'SURPRISE', 'HEARTS', 'SPARK', 'CAT', 'SAD', 'ANGRY', 'DIZZY', 'ROBOT', 'SHY', 'SUSPICIOUS', 'LAUGH', 'MUSIC', 'FROST', 'PIRATE']
 # Use a single palette for all frames, with extra amber and pink swatches.
 sample=base.copy();a=ImageDraw.Draw(sample);a.rectangle((0,0,90,90),fill='#ff3283');a.rectangle((92,0,182,90),fill='#ffa821')
+for i,col in enumerate(["#66eeff","#56dc93","#cf65ff","#e94327","#83bcff"]):
+    a.rectangle((200+90*i,0,288+90*i,90),fill=col)
 palette=sample.quantize(240);frames=[]
 with open('demo.raw','rb') as f:
-    for n in range(320):
+    for n in range(len(names)*20):
         pic=base.copy();p=ImageDraw.Draw(pic)
         eyes=Image.frombytes('RGB',(240,240),f.read(240*240*3)).resize((162,162),Image.Resampling.LANCZOS)
         pic.paste(eyes,(259,170),eyes.convert('L').point(lambda i:min(255,4*i)))
-        current=((n+37)//40)%8
+        current=((n+18)//20)%len(names)
         label(p,815,497,names[current],32,gold,True)
-        for j in range(8):
-            x=1080+27*j;p.ellipse((x,511,x+12,523),fill=gold if current==j else '#485b70')
+        for j in range(len(names)):
+            x=1050+13*j;p.ellipse((x,511,x+8,519),fill=gold if current==j else '#485b70')
         frames.append(pic.quantize(palette=palette,dither=Image.Dither.NONE))
 frames[9].save(D/'beatnik.png')
 frames=frames[9:]+frames[:9]
-frames[0].save(D/'beatnik.gif',save_all=True,append_images=frames[1:],duration=40,loop=0,disposal=1,optimize=False)
+frames[0].save(D/'beatnik.gif',save_all=True,append_images=frames[1:],duration=60,loop=0,disposal=1,optimize=False)
 
 board=Image.new('RGB',(1440,882),ink);d=ImageDraw.Draw(board)
 label(d,70,50,'BEATNIK    /    SPI',27,gold,True);label(d,70,106,'Zapojení displeje',53,cream,True)

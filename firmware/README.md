@@ -1,22 +1,30 @@
 [← Beatnik](../README.md) · [Zapojení a diagnostika](../docs/stavba.md) · [Zdroj očí](src/eyes.h)
 
-# Beatnik Eyes 0.2
+# Beatnik Eyes 0.3
 
-![Osm výrazů, výstup funkce pixel](eyes.png)
+![20 výrazů, výstup funkce pixel](eyes.png)
 
 Firmware pro **ESP32-C3 SuperMini, 4 MB flash** a externí sedmipinový **GC9A01 240 × 240**. Nepotřebuje připojení k síti, hodiny, paměťovou kartu ani senzor. Netýká se variant S3 s integrovaným displejem. Překlad a testy na počítači prošly; na fyzickém displeji zatím neověřeno.
+
+Nos a ústa se pohybují spolu s očima. Při smíchu je vidět jazyk, kočka má fousky a ve spánku se nafukuje bublina. Music používá vlastní časovač, nikoli mikrofon.
 
 ## Ovládání
 
 | Režim | Co uvidíš |
 |---|---|
-| AUTO | Výchozí režim. První Chill trvá 6,1 s. Potom se nálady střídají po 4,8 až 10,8 s bez okamžitého opakování. |
+| AUTO | Výchozí režim. První Chill trvá 3,5 s. Každý cyklus vystřídá všech 20 výrazů po 3,5 až 7 s. |
 | Chill / Happy | Přivřená víčka / usměvavé oblouky |
 | Curious / Focus | Otevřené oči / soustředěný pohled |
 | Sleep / Playful | Zavřené oči / mrknutí levým okem |
 | Surprise / Hearts | Duté kroužky / dvě růžová srdce |
+| Spark / Cat | Třpytivé hvězdy / měnící se kočičí zornice |
+| Sad / Angry | Padající slzy / rudé oči s obočím |
+| Dizzy / Robot | Rotující spirály / zelený skener |
+| Shy / Suspicious | Růžové tváře / nedůvěřivě přimhouřené oko |
+| Laugh / Music | Smích / poskakující noty |
+| Frost / Pirate | Ledové vločky / jedno oko s křížkem |
 
-**Krátký stisk BOOT (GPIO 9) po startu** posune výběr o jednu pozici. Po Hearts následuje AUTO. První stisk může pouze podržet výraz Chill. Ruční volba zachová mrkání a pohyb očí. Po resetu se výběr neukládá. Sleep není úsporný režim.
+**Krátký stisk BOOT (GPIO 9) po startu** posune výběr o jednu pozici. Po Pirate následuje Chill. **Podrž BOOT 0,9 s** pro návrat do AUTO a novou náhodnou náladu. Ruční volba zachová mrkání a pohyb očí. Po resetu se výběr neukládá. Sleep není úsporný režim.
 
 ## Překlad a nahrání
 
@@ -46,9 +54,9 @@ PlatformIO řeší adresy za tebe. **Samotný `.pio/build/esp32c3_round/firmware
 ## Jak obraz vzniká
 
 - `pose()` vypočítá posun pohledu a otevření víček. Oči sdílejí okamžik mrknutí.
-- `transition()` během 180 ms víčka zavře, v polovině vymění výraz a pak je otevře. `nextMood()` volí jiný výraz než dosavadní.
+- `transition()` během 180 ms víčka zavře, v polovině vymění výraz a pak je otevře. `pickMood()` losuje z dosud nepoužitých výrazů.
 - `pixel()` vrací barvu RGB565 pro jeden bod. Stejná funkce se používá pro testy a náhledy v dokumentaci.
-- Smyčka v `main.cpp` posílá přes SPI 40 MHz jen obdélník 216 × 100 bodů, a to pouze při změně výrazu, otevření víček nebo směru pohledu. Zbytek panelu zůstává černý.
+- Smyčka v `main.cpp` posílá přes SPI 40 MHz jen obdélník 224 × 184 bodů, a to pouze při změně výrazu, otevření víček, směru pohledu nebo fáze animace. Zbytek panelu zůstává černý.
 
 ## Testování bez desky
 
@@ -57,6 +65,8 @@ Z adresáře `firmware` s překladačem C99 a Pythonem s Pillow 13:
 ```sh
 cc -std=c99 -Wall -Werror -UNDEBUG tests/eyes.c -o eyes
 ./eyes
+cc -std=c99 -Wall -Werror tests/layout.c -o layout
+./layout
 cc -std=c99 -Wall -Werror tests/render.c -o render
 ./render
 python tests/preview.py

@@ -2,7 +2,7 @@
 
 # Beatnik C3 • build guide
 
-![Beatnik cycling through eight expressions](beatnik.gif)
+![Beatnik cycling through 20 expressions](beatnik.gif)
 
 Beatnik is a USB-powered desk companion. The headphones are decorative. The eyes run locally on an ESP32-C3, with no phone, Wi-Fi or SD card. The animation uses the firmware renderer on a CAD model at an accelerated pace. **Prototype:** the firmware builds and the print projects slice, but physical fit and display operation have not yet been tested.
 
@@ -16,7 +16,7 @@ Use a 4 MB ESP32-C3 SuperMini (18 × 23 mm), a 1.28-inch round 240 × 240 GC9A01
 
 ![Wiring by signal name](zapojeni.png)
 
-Back up any existing firmware first. Open [firmware](../firmware/) in PlatformIO. Run `pio run` to build, then `pio run -t upload` with only the target board connected. Check the image before securing the display. A short press of BOOT **after startup** selects a fixed expression. Keep pressing to cycle through all eight and return to AUTO. The button is inside the finished enclosure.
+Back up any existing firmware first. Open [firmware](../firmware/) in PlatformIO. Run `pio run` to build, then `pio run -t upload` with only the target board connected. Check the image before securing the display. A short press of BOOT **after startup** selects a fixed expression. Tap to cycle through all 20 expressions. Hold BOOT for 0.9 seconds to return to AUTO. The button is inside the finished enclosure.
 
 ## Choose one head and one print method
 

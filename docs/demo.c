@@ -1,12 +1,12 @@
-// Render the same RGB565 pixels as Eyes 0.2. Shorter holds for the README.
+// Render the same RGB565 pixels as Eyes 0.3. Shorter holds for the README.
 #include "../firmware/src/eyes.h"
 #include <stdio.h>
 int main(void) {
   FILE *out=fopen("demo.raw","wb");
   if(!out) return 1;
-  for(int n=0;n<320;n++) {
-    int mood=n/40;
-    Face f=transition(n*40,(mood+7)%8,mood,(n%40)*40);
+  for(int n=0;n<MOODS*20;n++) {
+    int mood=n/20;
+    Face f=transition(n*60,(mood+MOODS-1)%MOODS,mood,(n%20)*60);
     for(int y=0;y<240;y++) for(int x=0;x<240;x++) {
       uint16_t p=pixel(f,x,y);
       fputc((p>>11)*255/31,out);
