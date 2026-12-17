@@ -2,9 +2,9 @@
 
 # Beatnik C3 • Studio 04
 
-[Beatnik Eyes 0.1 – firmware a zapojení](firmware/README.md)
+[Beatnik Eyes 0.2 – firmware a zapojení](firmware/README.md)
 
-![Pět výrazů](firmware/eyes.png)
+![Osm výrazů](firmware/eyes.png)
 
 [Stáhnout celý projekt (ZIP)](https://github.com/michame78/esp32-beatnik/archive/refs/heads/studio04-eyes02.zip) · [Návod k sestavení](CTI-ME.txt) · [Model s očima](Studio04.glb) · [Rozložená sestava](Assembly.glb)
 

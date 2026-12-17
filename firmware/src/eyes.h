@@ -11,7 +11,6 @@ static inline int pressed(Button *key,int down,uint32_t now) {
 }
 
 typedef struct { int dx, dy, open, mood; } Face;
-// One clock for both lids. Interpolate a short glance, then hold the gaze.
 static inline Face pose(uint32_t ms, int mood) {
   static const int x[] = {0, 13, 6, -13, -7, 0, 11, -9, 0};
   static const int y[] = {0, -4, 2, 0, 5, 0, -5, -2, 0};
@@ -26,7 +25,7 @@ static inline Face pose(uint32_t ms, int mood) {
           d>=85?100:d*100/85,mood};
   return f;
 }
-// Native RGB565. The desktop preview and the device share these exact pixels.
+// Native RGB565. Moods 0..4 retain the original expressions; 5..7 are new.
 static inline uint16_t pixel(Face f,int x,int y) {
   int side=x<120?-1:1;
   int a=x-120-side*55-f.dx, b=y-120-f.dy;
@@ -36,12 +35,29 @@ static inline uint16_t pixel(Face f,int x,int y) {
   const int r=a*a+b*b;
   int on=0;
   switch(f.mood) {
-    case 1: on=abs(a)<33 && abs(b+12-a*a/39)<7; break; // happy
-    case 2: on=r<32*32; break;                          // curious
-    case 3: on=r<36*36 && b>2-side*a/2; break;          // focused
-    case 4: on=abs(a)<31 && abs(b-12+a*a/64)<5; break; // dozing
-    default: on=r<36*36 && b>-10-side*a/8; break;       // chill
+    case 1: on=abs(a)<33 && abs(b+12-a*a/39)<7; break;
+    case 2: on=r<32*32; break;
+    case 3: on=r<36*36 && b>2-side*a/2; break;
+    case 4: on=abs(a)<31 && abs(b-12+a*a/64)<5; break;
+    case 5: on=side<0 ? (abs(a)<31 && abs(b+9-a*a/45)<5) : r<31*31; break;
+    case 6: on=r<35*35 && r>20*20; break;
+    case 7: {
+      int xx=abs(a);
+      on=(xx-14)*(xx-14)+(b+10)*(b+10)<=16*16 ||
+         (b>=-10 && b<=30 && 4*xx<=3*(30-b));
+      break;
+    }
+    default: on=r<36*36 && b>-10-side*a/8; break;
   }
   if(!on) return 0;
+  if(f.mood==7) return (uint16_t)(0xf810 | (12<<5));
   return (uint16_t)(0xf800 | ((44-b/3)<<5) | 4);
+}
+static inline int nextMood(int current, uint32_t randomValue) {
+  return (current+1+randomValue%7)%8;
+}
+static inline Face transition(uint32_t elapsed, int from, int to, uint32_t age) {
+  Face f=pose(elapsed,age<90?from:to);
+  if(age<180) f.open=f.open*abs((int)age-90)/90;
+  return f;
 }
