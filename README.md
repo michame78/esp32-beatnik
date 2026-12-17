@@ -1,46 +1,80 @@
-# Beatnik C3 • Easy Print 05
+![Beatnik C3 v červené mikině střídá osm výrazů na kulatém displeji](docs/beatnik.gif)
 
-![Pět dílů pro Bambu Lab A1](EasyPrint/EasyPrint.png)
+# Beatnik C3 · stolní figurka s animovanýma očima
 
-**[Easy Print – projekty pro A1 s AMS Lite i bez něj, STL a návod](EasyPrint/README.md)** · [3D sestava](EasyPrint/EasyPrint.glb) · [ZIP celého repozitáře](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)
+Beatnik sedí na stole, rozhlíží se a občas na tebe mrkne. Když ho necháš být, střídá osm výrazů. Tlačítkem **BOOT** mu můžeš vybrat jeden výraz až do dalšího stisku nebo restartu. Sluchátka jsou součástí výtisku, nehrají. Všechno, co se na obličeji děje, kreslí malá deska ESP32-C3 bez telefonu, Wi-Fi nebo paměťové karty.
 
-Pro stavbu z pěti dílů použij pouze složku `EasyPrint`. Podle PCB vyber A (kruh Ø39,5 mm) nebo B (36 × 44,5 mm). Tři jednobarevné desky spotřebují přibližně 108 g PLA, společná tříbarevná deska přibližně 240 g. Odhady ze sliceru, zatím bez fyzického tisku.
+**[Začít se stavbou](docs/stavba.md)** · **[Stáhnout celý projekt](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)** · [Tisk na A1](EasyPrint/README.md) · [Firmware](firmware/README.md) · [English guide](docs/english.md)
 
-[Beatnik Eyes 0.2 – firmware a zapojení](firmware/README.md)
+> **Stav prototypu:** Oba tvary hlavy prošly digitální kontrolou a všech šest projektů pro A1 se podařilo naslicovat. Firmware prošel testy na PC a překladem pro C3. Fyzický tisk, montáž a obraz na skutečném displeji čekají na ověření. Animace nahoře používá CAD a vykreslovací kód firmwaru se zkrácenými intervaly. [Statický obrázek](docs/beatnik.png)
 
-![Osm výrazů](firmware/eyes.png)
+## Co potřebuješ na první večer
 
-## Alternativa: Studio 04 • 17 dílů
+Pokud máš **ESP32-C3 SuperMini, sedmipinový GC9A01 1,28″ a datový kabel USB-C**, můžeš začít bez tiskárny. Zapoj displej, nahraj Eyes a zkontroluj orientaci obrazu. Teprve potom má smysl řešit, kam v hlavě povedou vodiče.
 
-![Beatnik C3 – Studio 04](cover.png)
+| Chci… | Kde začít |
+|---|---|
+| Vidět Beatnika ze všech stran | [Stáhnout 3D model pětidílné sestavy](https://github.com/michame78/esp32-beatnik/raw/refs/heads/main/EasyPrint/EasyPrint.glb) |
+| Zjistit, co koupit a jak to zapojit | [Seznam součástek, schéma a kontrola před zapnutím](docs/stavba.md) |
+| Použít elektroniku ze Sauron Eye | [Stejné zapojení, postup přehrání a návrat ze zálohy](firmware/README.md) |
+| Tisknout bez AMS | [Tři jednobarevné projekty pro A1](EasyPrint/README.md) |
+| Použít vlastní slicer | [Samostatné STL v tiskové orientaci](EasyPrint/STL) |
+| Upravit rozměry nebo přidat výraz | [Mapa zdrojových souborů a testy](docs/vyvoj.md) |
 
-[Stáhnout celý projekt (ZIP)](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip) · [Návod k sestavení](CTI-ME.txt) · [Model s očima](Studio04.glb) · [Rozložená sestava](Assembly.glb)
+## Easy Print 05 · pět dílů, tři barvy
 
-Sedící stolní figurka pro **ESP32-C3 SuperMini + GC9A01 1,28″**. Vlastní model inspirovaný [Neo od Creative Chance](https://creative-chance.com/en-eur/products/neo-deskimon), s vytaženou kapucí, překříženým límcem, ekvalizéry a stopami na chodidlech. Neobsahuje jejich tiskové soubory ani software. Oči jsou ilustrace v náhledu.
+![Sestavený Beatnik a pět samostatných dílů: hlava, zadní víko, štít, sluchátka a tělo](EasyPrint/EasyPrint.png)
 
-![Pohled zepředu, z boku a zezadu](Beatnik.png)
+Největší rozdíl oproti starší verzi poznáš při montáži. Sluchátka se nasunou zezadu jako jeden díl. Boty, tlapky i šňůrky jsou součástí mikiny a černý štít zároveň zakrývá světlý okraj kolem skla. ESP32 sedí na zadním víku. Když ho odšroubuješ, dostaneš se k elektronice bez rozlepování celé figurky.
 
-**91,4 × 107 × 60,2 mm** · [Studio 02](https://github.com/michame78/esp32-beatnik/tree/b21bf0ca8dd89ed7ff6a973256a4ba8c1f653d85) · [výchozí Studio 01](https://github.com/michame78/esp32-beatnik/tree/e8949c1414957110b85d2ab40afb127948124c43)
+**Rozměry:** 92,2 mm na šířku, 107,6 mm na výšku a 60,2 mm do hloubky. Napájení přes USB-C zezadu. V těle zůstává volná kapsa; baterie ani nabíjení nejsou potřeba ani součástí návrhu napájení.
 
-## Sestava po dílech
+### Nejdřív otoč displej
 
-![Rozložená sestava](Assembly.png)
+Zepředu vypadají oba moduly stejně. Rozhoduje **deska plošných spojů pod sklem**. Na obrázku jsou oranžově zvýrazněná vodítka. Tisknou se spolu s hlavou, nejsou to další součástky.
 
-[3MF pro slicer](plates) · [Mechanická sestava bez displeje](Beatnik.glb)
+![Pohled do hlav A a B zezadu, kruhová a obdélníková vodítka](docs/heads.png)
 
-| Soubor | Obsah | Volba |
+| Tvar PCB | Hlava pro tisk po barvách | Celá figurka na jedné desce |
 |---|---|---|
-| 0 | Vzorky na kontrolu průhledu a USB | Volitelné |
-| 1A / 1B | Krémové díly | Jedna varianta podle tvaru PCB |
-| 2 | Mikina, boty a tlapky | Červená |
-| 3 | Štít, clona, sluchátka a víko | Grafitová |
+| **A** · kulatá, Ø 39,5 mm | [Solo 1A – krémová](EasyPrint/Solo-1A-cream.3mf) | [AMS-A](EasyPrint/AMS-A.3mf) |
+| **B** · obdélníková, 36 × 44,5 mm | [Solo 1B – krémová](EasyPrint/Solo-1B-cream.3mf) | [AMS-B](EasyPrint/AMS-B.3mf) |
 
-3MF obsahují geometrii bez profilu tiskárny. Výchozí plocha 180 × 180 mm. Uchycení hlavy má dva vodicí kolíky. Při sejmutí zadního víka odchází deska C3 s ním, ponech rezervu vodičů.
+U **Solo** k jedné vybrané hlavě přidej [grafitovou desku](EasyPrint/Solo-2-graphite.3mf) a [červenou desku](EasyPrint/Solo-3-red.3mf). U **AMS** už máš všech pět dílů v jediném souboru. Pokud máš jiný rozměr PCB nebo sklo mimo střed, nejprve [vyzkoušej malý vzorek](docs/stavba.md#zkouska).
 
-## Než začneš tisknout
+### Proč tisknout po barvách, i když máš AMS Lite?
 
-1. Vytiskni [test USB](test_USB.stl) a [A pro kruhovou PCB Ø39,5](test_A.stl) nebo [B pro PCB 36 × 44,5](test_B.stl). Ověř konektor, vývody a polohu skla.
-2. Zvol právě jednu hlavu 01A nebo 01B, k ní 02–12 včetně obou stran. Napájení USB-C; v těle je jen prostor pro volitelnou baterii, nikoli nabíjecí obvod.
-3. V Pythonu 3.11 nainstaluj `pip install -r requirements.txt`. `python beatnik.py` vygeneruje STL a prověří objemy a kolize. `python check.py` kontroluje kontakty, `python fit.py` zkontroluje usazení a vybrané polohy demontáže, `python plates.py` rozloží 3MF a `python sestava.py` vyrobí GLB. Volitelný `python foto.py` vyžaduje OpenGL a Windows Arial.
+Každý díl má jednu barvu. Když je dáš na společnou podložku, tiskárna přepíná filament při stavbě stejných vrstev. U varianty A napočítalo Bambu Studio **338 výměn**. Při tisku po barvách není během jednotlivých úloh potřeba žádná.
 
-Prototyp bez fyzické zkoušky. Zapojení podle [Sauron Eye, Option A](https://github.com/michame78/esp32-sauron-eye#-hardware--wiring).
+| Bambu Lab A1 · varianta A | Čas podle sliceru | PLA včetně podpěr a proplachů |
+|---|---:|---:|
+| **Solo · tři úlohy** | **4 h 24 min** | **108 g** |
+| AMS Lite · jedna úloha | 13 h 46 min | 240 g |
+
+Profil: tryska 0,4 mm, vrstva 0,20 mm, tři stěny, 15 % gyroid. Časy nezahrnují ruční výměnu desek. [Přesné odhady pro A i B a návod k montáži](EasyPrint/README.md)
+
+## Eyes 0.2 · od přivřených očí po srdíčka
+
+![Chill, Happy, Curious, Focus, Sleep, Playful, Surprise a Hearts přímo z vykreslovacího kódu](firmware/eyes.png)
+
+Beatnik začíná v režimu **AUTO**. První pohled drží 6,1 sekundy, další se mění po 4,8 až 10,8 sekundy. Když zavře oči, uprostřed mrknutí vymění výraz. Stejnou náladu nevybere dvakrát za sebou.
+
+Krátký stisk **BOOT po startu** přepne na ruční výběr. Dalšími stisky projdeš všech osm výrazů a vrátíš se do AUTO. *Sleep* jsou zavřené oči, ne vypnutý displej. Základní deska je po sestavení uvnitř, proto si ovládání vyzkoušej před přišroubováním víka.
+
+[Schéma zapojení](docs/zapojeni.png) · [Nahrání přes PlatformIO](firmware/README.md) · [Když displej nesvítí nebo má špatné barvy](docs/stavba.md#potize)
+
+## Kterou verzi postavit?
+
+| | Easy Print 05 | Studio 04 |
+|---|---|---|
+| Díly v jedné figurce | 5 | 17 |
+| Proč ji zvolit | Méně lepení a žádné drobné koncovky | Samostatné šňůrky, mušle a otisky tlapek pro vlastní barevnou kombinaci |
+| Podklady | [Projekty Bambu A1 a STL](EasyPrint/) | [Rozložená sestava a geometrické 3MF](docs/studio.md) |
+
+Obě verze používají stejnou elektroniku. **Nemíchej jejich tiskové soubory** – například clona ze Studia je už v Easy Print součástí štítu.
+
+## Původ projektu a zpětná vazba
+
+Vzhled vychází z nápadu sedícího [Nea od Creative Chance](https://creative-chance.com/en-eur/products/neo-deskimon). Beatnik má vlastní CAD a firmware. Neobsahuje tiskové soubory ani software Creative Chance. Zapojení navazuje na [Sauron Eye, variantu A pro ESP32-C3](https://github.com/michame78/esp32-sauron-eye#-hardware--wiring).
+
+Pokud Beatnika postavíš, [přidej zkušenost do Issues](https://github.com/michame78/esp32-beatnik/issues). Nejvíc pomůže fotka zadní strany displeje, rozměry PCB, typ tiskárny a informace, jestli šlo víko zavřít bez tlaku na kabel. Díky tomu půjde upravit konkrétní vodítko nebo otvor místo zvětšování celé figurky.

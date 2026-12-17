@@ -1,13 +1,65 @@
-# Beatnik Eyes 0.2 · osobnost
+[← Beatnik](../README.md) · [Zapojení a diagnostika](../docs/stavba.md) · [Zdroj očí](src/eyes.h)
 
-![Náhled osmi výrazů](eyes.png)
+# Beatnik Eyes 0.2
 
-ESP32-C3 SuperMini, 4 MB, GC9A01 SPI 240 × 240 bez samostatného BL. Bez Wi-Fi, karty, baterie a senzorů. Testováno na PC a přeloženo; fyzický displej nebyl ověřen.
+![Osm výrazů, výstup funkce pixel](eyes.png)
 
-Při vypnutém napájení spoj VCC s **3V3** (ne 5V), GND s GND, SCL → GPIO4, SDA → GPIO3, RES → GPIO0, DC → GPIO10 a CS → GPIO1. Napájej přes USB-C. Krátce stiskni BOOT (GPIO9) až po startu, ne při resetu.
+Firmware pro **ESP32-C3 SuperMini, 4 MB flash** a externí sedmipinový **GC9A01 240 × 240**. Nepotřebuje připojení k síti, hodiny, paměťovou kartu ani senzor. Netýká se variant S3 s integrovaným displejem. Překlad a testy na počítači prošly; na fyzickém displeji zatím neověřeno.
 
-Po zapnutí AUTO mění všech osm nálad bez okamžitého opakování. První trvá 6,1 s, další 4,8 až 10,8 s. Změna proběhne uprostřed 180ms mrknutí; další automatický výraz se vybírá s obměnou. BOOT cyklí AUTO → Chill → Happy → Curious → Focus → Sleep → Playful → Surprise → Hearts → AUTO. První stisk tedy může jen podržet aktuální Chill. Sleep je výraz, ne úsporný režim. Reset vrací AUTO. Při otočené desce uprav `setRotation(0)` v `src/main.cpp` na 1, 2 nebo 3 a přelož znovu.
+## Ovládání
 
-V adresáři `firmware`: `pio run -e esp32c3_round`. Pro nahrání `pio run -e esp32c3_round -t upload --upload-port COMx` s vlastním portem. Přepíše předchozí firmware, nejprve zálohuj původní flash nebo použij volnou desku. Sloučený FullFlash se zapisuje na 0x0, samotný `.pio/build/esp32c3_round/firmware.bin` tam nepatří. K návratu použij zálohu své desky.
+| Režim | Co uvidíš |
+|---|---|
+| AUTO | Výchozí režim. První Chill trvá 6,1 s. Potom se nálady střídají po 4,8 až 10,8 s bez okamžitého opakování. |
+| Chill / Happy | Přivřená víčka / usměvavé oblouky |
+| Curious / Focus | Otevřené oči / soustředěný pohled |
+| Sleep / Playful | Zavřené oči / mrknutí levým okem |
+| Surprise / Hearts | Duté kroužky / dvě růžová srdce |
 
-Test na PC (C99, bez NDEBUG): `cc -std=c99 -Wall -Werror tests/eyes.c -o eyes` a spusť `./eyes`. Pro náhled zkompiluj a spusť obdobně `tests/render.c`, pak `python tests/preview.py` s Pillow 13. Kontrola fyzického zařízení se v této verzi neprováděla.
+**Krátký stisk BOOT (GPIO 9) po startu** posune výběr o jednu pozici. Po Hearts následuje AUTO. První stisk může pouze podržet výraz Chill. Ruční volba zachová mrkání a pohyb očí. Po resetu se výběr neukládá. Sleep není úsporný režim.
+
+## Překlad a nahrání
+
+1. Nainstaluj [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html) nebo rozšíření PlatformIO pro VS Code. Otevři složku `firmware`, nikoli kořen s CAD modely. Při prvním překladu se stáhne platforma a knihovna LovyanGFX.
+2. Zkontroluj [sedm vodičů](../docs/stavba.md). Na VCC displeje patří **3V3**. Pokud máš zapojení Sauron Eye pro C3 podle Option A, piny jsou shodné. Firmware je ale samostatná aplikace, ne další režim Sauron Eye.
+3. V terminálu v adresáři `firmware` spusť:
+
+```sh
+pio run -e esp32c3_round
+pio device list
+```
+
+[Konfigurace](platformio.ini) používá `lolin_c3_mini` jako profil pro C3, Arduino, platformu `espressif32@6.12.0` a `LovyanGFX@1.2.7`. Překlad nevyžaduje desku a sám nic nenahrává.
+
+> **Před následujícím krokem:** Nahrání přepíše předchozí aplikaci. Použij volnou desku nebo si předem ulož úplnou zálohu flash mimo repozitář. Může obsahovat síťové údaje. Pro návrat včetně nastavení potřebuješ zálohu konkrétní desky, nestačí znovu přeložit aplikaci.
+
+4. Nahraď `COMx` portem desky z výpisu. V Linuxu nebo macOS použij cestu k portu. Až potom spusť:
+
+```sh
+pio run -e esp32c3_round -t upload --upload-port COMx
+```
+
+PlatformIO řeší adresy za tebe. **Samotný `.pio/build/esp32c3_round/firmware.bin` nepatří na `0x0`.** Je to aplikace, nikoli celý obraz včetně bootloaderu. Tento postup nevyžaduje ruční slučování souborů.
+
+5. Po startu ověř barvy a vystřídání nálad. Pokud máš modul otočený, uprav `screen.setRotation(0)` v [main.cpp](src/main.cpp) na 1, 2 nebo 3 a přelož znovu. [Další řešení potíží](../docs/stavba.md#potize).
+
+## Jak obraz vzniká
+
+- `pose()` vypočítá posun pohledu a otevření víček. Oči sdílejí okamžik mrknutí.
+- `transition()` během 180 ms víčka zavře, v polovině vymění výraz a pak je otevře. `nextMood()` volí jiný výraz než dosavadní.
+- `pixel()` vrací barvu RGB565 pro jeden bod. Stejná funkce se používá pro testy a náhledy v dokumentaci.
+- Smyčka v `main.cpp` posílá přes SPI 40 MHz jen obdélník 216 × 100 bodů, a to pouze při změně výrazu, otevření víček nebo směru pohledu. Zbytek panelu zůstává černý.
+
+## Testování bez desky
+
+Z adresáře `firmware` s překladačem C99 a Pythonem s Pillow 13:
+
+```sh
+cc -std=c99 -Wall -Werror -UNDEBUG tests/eyes.c -o eyes
+./eyes
+cc -std=c99 -Wall -Werror tests/render.c -o render
+./render
+python tests/preview.py
+```
+
+Na Windows použij `eyes.exe` a `render.exe`. Testy kontrolují kreslicí oblast, tvary, přechod při mrknutí a odrušení tlačítka včetně přetečení časovače. Náhled `eyes.png` neověřuje skutečné zapojení, barvy konkrétního panelu ani obnovovací frekvenci.

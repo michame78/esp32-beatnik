@@ -1,5 +1,7 @@
 # Beatnik C3 • Easy Print 05 pro Bambu Lab A1
 
+[← Beatnik](../README.md) · [Součástky a zapojení](../docs/stavba.md) · [Firmware](../firmware/README.md)
+
 ![Pět dílů](EasyPrint.png)
 
 **Pět dílů v sestavě, 92,2 × 107,6 × 60,2 mm.** Dvě vzájemně alternativní hlavy pro GC9A01 1,28″. Vyber podle plošného spoje, ne skla. A = kruh Ø39,5 mm; B = obdélník 36 × 44,5 mm na výšku. Obě počítají s vystředěným displejem. Snímky očí jsou ilustrativní. [GLB mechaniky A](EasyPrint.glb) · [STL](STL)
