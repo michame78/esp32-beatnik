@@ -7,11 +7,8 @@ ctx=gl.create_standalone_context();ctx.enable(gl.DEPTH_TEST)
 pr=ctx.program(vertex_shader="""#version 330
 in vec3 p;in vec3 rgb;out vec3 tint;void main(){gl_Position=vec4(p,1);tint=rgb;}""",fragment_shader="""#version 330
 in vec3 tint;out vec4 frag;void main(){frag=vec4(tint,1);}""")
-add('lcd',c(0,0,1.9,17,0.5),'#060910')
-for i in [-1,1]:
- # Heavy lids with a small opposing tilt, no mouth.
- eye=(c(0,0,1.6,5.25,.25)^b(0,-2,1.7,12,8,1)).rotate((0,0,i*6)).translate((i*7.7,1,0))
- add('eye'+str(i),eye,'#ffb127')
+from illustration import display,exploded
+parts.update(display())
 def shot(yaw,pitch,sz,scale):
  rot=Rotation.from_euler('yx',[yaw,pitch],degrees=True).as_matrix().T
  fb=ctx.framebuffer([ctx.texture((sz,sz),3)],ctx.depth_texture((sz,sz)));fb.use();fb.clear(.95,.94,.91,1,depth=1)
@@ -23,9 +20,6 @@ def shot(yaw,pitch,sz,scale):
   if k.startswith('04'):
    spec=np.maximum(0,n@[-.42,.64,-.64])**14
    rgb+=spec[:,None]*np.array([.13,.16,.19])
-  if k.startswith('01'):
-   throat=np.linalg.norm(a.triangles_center[:,:2],axis=1)<16.7
-   rgb[throat]=[.035,.04,.055] # matte paint inside display opening
   data=np.column_stack([p.reshape(-1,3),rgb.repeat(3,0)]).astype('f4');buf=ctx.buffer(data);vao=ctx.simple_vertex_array(pr,buf,'p','rgb');vao.render();vao.release();buf.release()
  pic=np.frombuffer(fb.read(components=3),np.uint8).reshape(sz,sz,3).astype(float);z=np.frombuffer(fb.read(attachment=-1,components=1,dtype='f4'),np.float32).reshape(sz,sz)*220
  mask=z<210;ao=0
@@ -40,7 +34,7 @@ def shot(yaw,pitch,sz,scale):
  im=Image.fromarray(np.uint8(pic.clip(0,255)));im.putalpha(Image.fromarray(mask.astype('uint8')*255));return im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 canvas=Image.new('RGB',(1800,1020),'#f4f1e9');d=ImageDraw.Draw(canvas)
 def txt(x,y,s,size,col='#21273b',bold=True):d.text((x,y),s,font=ImageFont.truetype('C:/Windows/Fonts/'+('arialbd' if bold else 'arial')+'.ttf',size),fill=col)
-txt(66,38,'BEATNIK  /  C3',52);txt(68,107,'ESP32-C3 SuperMini    +    GC9A01   1,28″',26,bold=False);txt(1460,58,'STUDIO    /    03',31,'#ce3d2c')
+txt(66,38,'BEATNIK  /  C3',52);txt(68,107,'ESP32-C3 SuperMini    +    GC9A01   1,28″',26,bold=False);txt(1460,58,'STUDIO    /    04',31,'#ce3d2c')
 for x,y,s,angle,pitch,sc in [(30,140,820,24,-8,64),(867,187,450,0,0,63),(1318,187,450,151,-11,65)]:
  im=shot(angle,pitch,s*2,sc).resize((s,s),Image.Resampling.LANCZOS);sh=Image.new('L',canvas.size);ImageDraw.Draw(sh).ellipse((x+s*.2,y+s*.88,x+s*.8,y+s*.96),60);canvas.paste('#433a34',(0,0,*canvas.size),sh.filter(ImageFilter.GaussianBlur(s*.025)));canvas.paste(im,(x,y),im)
 txt(930,700,'01   /   ČELO',24);txt(1390,700,'02   /   USB-C',24);d.line((930,780,1700,780),'#bab4aa',2);txt(930,812,'91,4 × 107 × 60,2 mm',37);txt(930,875,'Náhled z CAD  •  výraz očí je ilustrace',25,bold=False);canvas.save(P/'Beatnik.png')
@@ -52,6 +46,17 @@ bg+=np.clip((y-680)/36,0,1)[:,:,None]*[8,9,11]
 bg-=np.exp(-((x-1115)**2/76000+(y-781)**2/600))[:,:,None]*[34,39,47]
 canvas=Image.fromarray(np.uint8(np.clip(bg,0,255)));d=ImageDraw.Draw(canvas)
 im=shot(23,-7,1960,61).resize((846,846),Image.Resampling.LANCZOS);canvas.paste(im,(694,-1),im)
-txt(94,103,'STUDIO   /   03',27,'#ffb04e');txt(85,264,'Beatnik',148,'#fff3da');txt(94,454,'Malý parťák na stůl.',47,'#ffffff',False)
+txt(94,103,'STUDIO   /   04',27,'#ffb04e');txt(85,264,'Beatnik',148,'#fff3da');txt(94,454,'Malý parťák na stůl.',47,'#ffffff',False)
 d.rounded_rectangle((96,569,178,575),3,fill='#fc5035');txt(94,617,'ESP32-C3   +   GC9A01',30,'#d7e1ed');txt(94,673,'3D tisk    /    107 mm    /    USB-C',25,'#a2adbc',False)
 canvas.save(P/'cover.png')
+# Exploded view: the same translations as in Assembly.glb.
+for key in list(display()):del parts[key]
+for key,(m,col,rot) in list(parts.items()):parts[key]=(m.translate(exploded(key)),col,rot)
+canvas=Image.new('RGB',(1740,1250),'#f4f1e9');d=ImageDraw.Draw(canvas)
+im=shot(48,-18,2400,105).resize((1300,1300),Image.Resampling.LANCZOS)
+canvas.paste(im,(-5,-38),im)
+txt(55,40,'BEATNIK    /    04',35);txt(1265,142,'Sestava',55)
+for i,(ref,label) in enumerate([('01    +    02','Hlava a víko'),('03    04    11','Lem, štít a clona'),('05    06    07','Sluchátka'),('08    +    09','Boty a tlapky'),('10    +    12','Mikina a šňůrky')]):
+ y=292+i*159;d.line((1265,y,1655,y),'#c4bcb0',2);txt(1265,y+23,ref,24,'#b43121');txt(1265,y+65,label,32,bold=False)
+txt(1265,1128,'17 dílů    /    varianta A',24)
+canvas.save(P/'Assembly.png')
