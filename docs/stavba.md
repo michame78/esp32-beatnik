@@ -15,7 +15,7 @@ Začni elektronikou položenou na nevodivé podložce. Když se oči zobrazí sp
 | 4 | Samořezné šrouby do plastu cca 2 × 8 mm | Otvory Ø 1,7 mm. Typ závitu ověř na vzorku, nepoužívej sílu. |
 | dle potřeby | PLA, tenká izolační a oboustranná páska, pružné lepidlo | Krémová, grafitová a červená jsou návrh barev. Mechanika nezávisí na barvě. |
 
-Hodí se posuvné měřítko, páječka, multimetr, malý šroubovák a kleštičky na podpěry. Senzor, reproduktor, karta microSD ani baterie nejsou pro Eyes 0.3 potřeba.
+Hodí se posuvné měřítko, páječka, multimetr, malý šroubovák a kleštičky na podpěry. Senzor, reproduktor, karta microSD ani baterie nejsou pro Eyes 0.4 potřeba.
 
 ## 1. Zapoj sedm signálů
 

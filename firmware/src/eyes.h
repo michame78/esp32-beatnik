@@ -23,6 +23,10 @@ static inline Face pose(uint32_t ms, int mood) {
   for(int j=0;j<3;j++) if(abs(t-other[j])<d) d=abs(t-other[j]);
   Face f={x[i]+(x[i+1]-x[i])*u/260,y[i]+(y[i+1]-y[i])*u/260,
           d>=85?100:d*100/85,mood,(int)((ms/50)%120)};
+  // Sleeping stays put; a laugh bounces, a shy glance looks down.
+  if(mood==4) {f.dx=0;f.dy=3-abs((int)(ms%3000)-1500)/250;f.open=100;}
+  if(mood==16) f.dy=abs((int)(ms%360)-180)/24-3;
+  if(mood==14) {f.dy=5;f.dx/=2;}
   return f;
 }
 enum { MOODS=20 };
@@ -37,24 +41,19 @@ static inline uint16_t tint(uint16_t rgb,int b) {
 static inline uint16_t muzzle(Face f,int x,int y,uint16_t ink) {
   int t=f.tick, m=f.mood, a=x-120-f.dx/3, u=abs(a);
   int b=y-128-f.dy/3, w=wave(t,6);
-  if(u>62) return 0;
-  if(m==4) { // breathing bubble, attached to the nose
-    int r=5+(t%60)/4, p=a-6-r, q=b+r/2;
-    if(disk(p+r/3,q+r/3,2)) return 0xffff;
-    if(disk(p,q,r)) return disk(p,q,r-2)?0x1089:0x9e9f;
-  }
-  if(b>=-5 && b<=6 && u<=9 && u*2+b*3<=19 && u+(-b)<=12) {
-    if(disk(a+3,b+2,1)) return 0xffff;
-    return m==9||m==7?0xfc18:ink;
+  if(u>74) return 0;
+  // Paired peach ovals: wider than tall, with a bright centre.
+  if(m==1 || m==7 || m==14 || m==16 || m==5) {
+    int d=(u-57)*(u-57)+5*(b-10)*(b-10);
+    if(d<155+w*5) return d<62 ? 0xfbf0:0xea6e;
   }
   if(m==9 && u>=36 && u<=59 && (abs(b-10+(u-36)/5)<2||abs(b-17-(u-36)/6)<2))return 0xfeb7;
-  if((m==1||m==7||m==14||m==16) && disk(u-51,b-10,6))return 0xfb16;
-  b-=36;
-  a=a*5/6;u=abs(a);
+  b-=25;
+  a=a*10/11;u=abs(a);
   if(u>44 || abs(b)>32)return 0;
   int on=0;
   switch(m) {
-    case 0: on=u<26 && abs(b-4+a*a/75+a/5)<3;break;
+    case 0: on=u<24 && abs(b-5+a*a/62+a/6-w/3)<3;break;
     case 1: case 5: case 8: case 16: {
       int v=b-(m==16?w:0), width=m==16?36:30;
       if(u>width)break;
@@ -65,16 +64,20 @@ static inline uint16_t muzzle(Face f,int x,int y,uint16_t ink) {
       if(m==8 && v<top+10)return 0xfffc;
       return 0x3008;
     }
-    case 2: case 4: case 6: case 17: {
-      int r=m==2?7:m==4?7+w/3:m==6?16+w/3:12+wave(t,4);
+    case 2: on=abs(a-4)<17 && abs(b-4+(a-4)*(a-4)/37-f.dx*a/64)<3;break;
+    case 4: on=u<16 && abs(b-2+a*a/52)<3;break;
+    case 6: case 17: {
+      int r=m==6?14+w/3:12+wave(t,4);
       int q=b*(m==17?4:5)/6;
-      on=disk(a,q,r)&&!disk(a,q,r-4);break;
+      if(!disk(a,q,r))return 0;
+      if(!disk(a,q,r-4))return ink;
+      return disk(a,q-r, r-2)?0xfb13:0x2807;
     }
     case 3: on=u<22 && abs(b)<3;break;
     case 7: case 9: case 14: {
       int size=m==14?12:17;
       on=u<2*size && abs(b-5+(u-size)*(u-size)/24)<3;
-      if(m==9 && u<2 && b>=-24 && b< -4)on=1;
+
       break;
     }
     case 10: on=u<24 && abs(b+5-a*a/42-w/3)<3;break;
@@ -88,22 +91,46 @@ static inline uint16_t muzzle(Face f,int x,int y,uint16_t ink) {
   }
   return on?ink:0;
 }
+// Only one ambient accent at a time; it rises and fades away from the face.
+static inline uint16_t accent(int m,int t,int x,int y) {
+  int age=t%60;
+  if(m==4) {
+    for(int i=0;i<2;i++) {
+      int p=(age+30*i)%60, r=4+p/10;
+      int a=x-162-p/4, b=y-74+p*2/3;
+      if(p<54 && abs(a)<=r && abs(b)<=r && (abs(a+b)<2 || abs(b)>r-3))
+        return p<40?0xd69f:0x7271;
+    }
+  }
+  if(m==7 && age<43) {
+    int a=abs(x-120-wave(t,5)), b=y-72+age*4/5;
+    if(disk(a-3,b+2,4)||(b>=-2 && b<8 && 4*a<=3*(8-b)))return age<32?0xfc19:0xb1b1;
+  }
+  return 0;
+}
 static inline uint16_t pixel(Face f,int x,int y) {
   static const uint16_t ink[MOODS]={0xff65,0xff85,0x4fff,0xff03,0x955f,0xff86,0x67ff,0xfb15,
     0xffc7,0x9fe5,0x4dbf,0xfa42,0xc41f,0x3ff4,0xff99,0xff26,0xffab,0xe39f,0x87ff,0xff24};
   int s=x<120?-1:1, t=f.tick, m=f.mood;
+  if(y<90 && (m==4 || m==7)) {
+    uint16_t detail=accent(m,t,x,y);
+    if(detail)return detail;
+  }
   if(y>=98) {
     uint16_t lower=muzzle(f,x,y,ink[m]);
     if(lower || y>=141)return lower;
   }
   // Keep the gaze inside the circular bezel. Brows give narrow expressions height.
-  int a=x-120-s*52-f.dx*2/3, b=y-87-f.dy;
-  if(m==0 || m==1 || m==3 || m==4 || m==14 || m==15 || m==16) {
+  int a=x-120-s*52-f.dx*2/3, b=y-92-f.dy;
+  if(m==0 || m==1 || m==3 || m==14 || m==15 || m==16) {
     int lift=(m==15 && s<0)?9:0;
     int arch=b+32+lift-a*a/95-wave(t,6)/3;
     if(m==3) arch+=s*a/3;
     if(abs(a)<21 && abs(arch)<3)return tint(ink[m],18);
   }
+  // The leading eye lifts and opens slightly during a sideways glance.
+  int lead=s*f.dx;
+  if((m==2 || m==5 || m==15) && lead>0) b=(b+lead/4)*100/(100+lead);
   b=b*9/10;
   if(!f.open || abs(a)>38 || abs(b)>43) return 0;
   b=b*100/f.open;
@@ -111,17 +138,23 @@ static inline uint16_t pixel(Face f,int x,int y) {
   int w=wave(t,6), u=abs(a), on=0;
   uint16_t color=ink[m];
   switch(m) {
-    case 0: on=disk(a,b,35) && b>-10-s*a/8+w/2; break;
+    case 0: {
+      int lid=-10-s*a/8+w/2+f.dy/2;
+      on=disk(a,b,34) && b>lid;
+      if(on && disk(a+16,b-lid-8,4))return 0xfffc;
+      break;
+    }
     case 1: on=u<33 && abs(b+12-a*a/39-w/2)<7; break;
     case 2: case 5: case 19: {
       if(m==5 && s<0 && t%40<26) {on=u<31 && abs(b+9-a*a/45)<5;break;}
       if(m==19 && s>0) {on=abs(u-abs(b))<6 && u+abs(b)<48;break;}
       int p=a-f.dx/2,q=b-f.dy/2;
+      if(b< -31+f.dy/2)return 0;
       if(disk(p+9,q+12,6)||disk(p+1,q+3,2)) return 0xffff;
       on=disk(a,b,31+w/3) && !disk(p,q,13+w/3);break;
     }
     case 3: on=disk(a,b,36) && b>2-s*a/2+w/2; break;
-    case 4: on=u<31 && abs(b-12+a*a/64-w/2)<5;break;
+    case 4: on=u<31 && abs(b-12+a*a/64)<5;break;
     case 6: on=disk(a,b,34) && !disk(a,b,19+w/2);break;
     case 7: {
       int beat=(t+12)%24;int grow=beat<4?4-beat:(beat>=6 && beat<9?9-beat:0);
@@ -149,7 +182,7 @@ static inline uint16_t pixel(Face f,int x,int y) {
          (disk(p-4,q,21)&&!disk(p-4,q,13)&&(p>4||q>0)) ||disk(p,q,8);break;
     }
     case 13: on=u<31 && abs(b)<28 && u+abs(b)<49 && (u>25||abs(b)>22||abs(b-wave(t,10)*2)<3);break;
-    case 14: if(b>21 && b<30 && abs(a-s*17)<14 && (a+b+90)%8<4)return 0xfb79;
+    case 14:
       on=disk(a+s*6,b+6,21) && b>-14+w/2;break;
     case 15: on=u<33 && abs(b-s*a/6)<(s<0?6:15+w);break;
     case 16: on=u<30 && abs(s*a-12+abs(b-w))<7 && abs(b-w)<27;break;

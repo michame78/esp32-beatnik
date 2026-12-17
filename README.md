@@ -2,7 +2,7 @@
 
 # Beatnik C3 · stolní figurka s animovanýma očima
 
-Beatnik se směje, špulí pusu, občas vyplázne jazyk a ve spánku mu u nosu roste bublina. Sedí na stole, rozhlíží se a občas na tebe mrkne. Když ho necháš být, střídá 20 výrazů. Tlačítkem **BOOT** mu můžeš vybrat jeden výraz až do dalšího stisku nebo restartu. Sluchátka jsou součástí výtisku, nehrají. Všechno, co se na obličeji děje, kreslí malá deska ESP32-C3 bez telefonu, Wi-Fi nebo paměťové karty.
+Beatnik se směje, špulí pusu, občas vyplázne jazyk a ve spánku mu nad víčkem stoupají malá Z. Sedí na stole, rozhlíží se a občas na tebe mrkne. Když ho necháš být, střídá 20 výrazů. Tlačítkem **BOOT** mu můžeš vybrat jeden výraz až do dalšího stisku nebo restartu. Sluchátka jsou součástí výtisku, nehrají. Všechno, co se na obličeji děje, kreslí malá deska ESP32-C3 bez telefonu, Wi-Fi nebo paměťové karty.
 
 **[Začít se stavbou](docs/stavba.md)** · **[Stáhnout celý projekt](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)** · [Tisk na A1](EasyPrint/README.md) · [Firmware](firmware/README.md) · [English guide](docs/english.md)
 
@@ -57,7 +57,7 @@ Každý díl má jednu barvu. Když je dáš na společnou podložku, tiskárna 
 
 Profil: tryska 0,4 mm, vrstva 0,20 mm, tři stěny, 15 % gyroid. Časy nezahrnují ruční výměnu desek. [Přesné odhady pro A i B a návod k montáži](EasyPrint/README.md)
 
-## Eyes 0.3 · od přivřených očí po srdíčka
+## Eyes 0.4 · od přivřených očí po srdíčka
 
 ![20 výrazů přímo z vykreslovacího kódu](firmware/eyes.png)
 

@@ -1,4 +1,4 @@
-// Render the same RGB565 pixels as Eyes 0.3. Shorter holds for the README.
+// Render the same RGB565 pixels as Eyes 0.4. Shorter holds for the README.
 #include "../firmware/src/eyes.h"
 #include <stdio.h>
 int main(void) {

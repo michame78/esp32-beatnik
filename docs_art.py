@@ -17,7 +17,7 @@ base.paste(model,(20,-4),model)
 label(d,702,81,'ESP32-C3    /    GC9A01    /    3D PRINT',24,gold,True)
 label(d,692,132,'Beatnik',133,cream,True)
 label(d,705,313,'Pět dílů. 20 výrazů.',43,'#ffffff',True)
-label(d,707,383,'Easy Print 05    +    Eyes 0.3',30,soft)
+label(d,707,383,'Easy Print 05    +    Eyes 0.4',30,soft)
 d.line((706,468,1288,468),fill='#405063',width=2)
 label(d,706,503,'DEMO',23,soft,True)
 names=['CHILL', 'HAPPY', 'CURIOUS', 'FOCUS', 'SLEEP', 'PLAYFUL', 'SURPRISE', 'HEARTS', 'SPARK', 'CAT', 'SAD', 'ANGRY', 'DIZZY', 'ROBOT', 'SHY', 'SUSPICIOUS', 'LAUGH', 'MUSIC', 'FROST', 'PIRATE']

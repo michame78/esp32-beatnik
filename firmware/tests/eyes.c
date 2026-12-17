@@ -4,10 +4,14 @@
 int main(void) {
   for(int m=0;m<20;m++){
     Face f=pose(0,m); int lips=0;
-    assert(pixel(f,120,128));
-    for(int y=150;y<204;y++) for(int x=70;x<170;x++) lips+=!!pixel(f,x,y);
+    for(int x=114;x<=126;x++) for(int y=124;y<=132;y++) assert(!pixel(f,x,y));
+    for(int y=134;y<204;y++) for(int x=70;x<170;x++) lips+=!!pixel(f,x,y);
     assert(lips>90);
   }
+  assert(pose(1500,4).dx==0 && pose(2570,4).open==100);
+  assert(accent(4,0,162,74) && !accent(4,20,162,74));
+  assert(accent(7,0,115,72) && !accent(7,43,115,72));
+  assert(pose(0,16).dy!=pose(180,16).dy);
   Face a=pose(0,0);
   assert(pixel(a,68,90) && pixel(a,172,90));
   assert(!pixel(a,120,87));
@@ -25,9 +29,9 @@ int main(void) {
     assert(count>300); printf("mode %d: %d pixels\n",m,count);
   }
   // Playful must wink rather than duplicate Chill. Heart notch, lobes and tip.
-  assert(!pixel(pose(0,5),68,105) && pixel(pose(0,5),172,105));
-  assert(!pixel(pose(0,7),68,65) && pixel(pose(0,7),54,65));
-  assert(pixel(pose(0,7),68,116) && !pixel(pose(0,7),83,116));
+  assert(!pixel(pose(0,5),68,110) && pixel(pose(0,5),172,110));
+  assert(!pixel(pose(0,7),68,70) && pixel(pose(0,7),54,70));
+  assert(pixel(pose(0,7),68,121) && !pixel(pose(0,7),83,121));
   assert(transition(0,0,1,0).open==100);
   assert(transition(0,0,1,45).open==50);
   assert(transition(0,0,1,90).open==0);

@@ -1,12 +1,18 @@
 [← Beatnik](../README.md) · [Zapojení a diagnostika](../docs/stavba.md) · [Zdroj očí](src/eyes.h)
 
-# Beatnik Eyes 0.3
+# Beatnik Eyes 0.4
 
 ![20 výrazů, výstup funkce pixel](eyes.png)
 
 Firmware pro **ESP32-C3 SuperMini, 4 MB flash** a externí sedmipinový **GC9A01 240 × 240**. Nepotřebuje připojení k síti, hodiny, paměťovou kartu ani senzor. Netýká se variant S3 s integrovaným displejem. Překlad a testy na počítači prošly; na fyzickém displeji zatím neověřeno.
 
-Nos a ústa se pohybují spolu s očima. Při smíchu je vidět jazyk, kočka má fousky a ve spánku se nafukuje bublina. Music používá vlastní časovač, nikoli mikrofon.
+Obličej je bez nosu. Při pohledu stranou se zvědavému Beatnikovi víc otevře oko ve směru pohledu. Při smíchu se pohupuje, ve spánku se přestane rozhlížet a nad víčkem stoupají písmena Z. U Hearts se nad očima vznáší malé srdce.
+
+Inspirace pohybem: [FluxGarage RoboEyes](https://github.com/FluxGarage/RoboEyes) a [Adafruit Uncanny Eyes](https://github.com/adafruit/Uncanny_Eyes). Vykreslování je vlastní.
+
+![Šest animovaných výrazů](moods.gif)
+
+Music používá vlastní časovač, nikoli mikrofon.
 
 ## Ovládání
 
@@ -70,6 +76,9 @@ cc -std=c99 -Wall -Werror tests/layout.c -o layout
 cc -std=c99 -Wall -Werror tests/render.c -o render
 ./render
 python tests/preview.py
+cc -std=c99 tests/moods.c -o moods
+./moods
+python tests/moods.py
 ```
 
 Na Windows použij `eyes.exe` a `render.exe`. Testy kontrolují kreslicí oblast, tvary, přechod při mrknutí a odrušení tlačítka včetně přetečení časovače. Náhled `eyes.png` neověřuje skutečné zapojení, barvy konkrétního panelu ani obnovovací frekvenci.
