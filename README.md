@@ -6,7 +6,7 @@
 
 ![Osm výrazů](firmware/eyes.png)
 
-[Stáhnout celý projekt (ZIP)](https://github.com/michame78/esp32-beatnik/archive/refs/heads/studio04-eyes02.zip) · [Návod k sestavení](CTI-ME.txt) · [Model s očima](Studio04.glb) · [Rozložená sestava](Assembly.glb)
+[Stáhnout celý projekt (ZIP)](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip) · [Návod k sestavení](CTI-ME.txt) · [Model s očima](Studio04.glb) · [Rozložená sestava](Assembly.glb)
 
 Sedící stolní figurka pro **ESP32-C3 SuperMini + GC9A01 1,28″**. Vlastní model inspirovaný [Neo od Creative Chance](https://creative-chance.com/en-eur/products/neo-deskimon), s vytaženou kapucí, překříženým límcem, ekvalizéry a stopami na chodidlech. Neobsahuje jejich tiskové soubory ani software. Oči jsou ilustrace v náhledu.
 
