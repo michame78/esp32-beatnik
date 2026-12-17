@@ -1,10 +1,18 @@
-![Beatnik C3 – Studio 04, náhled z CAD](cover.png)
+# Beatnik C3 • Easy Print 05
 
-# Beatnik C3 • Studio 04
+![Pět dílů pro Bambu Lab A1](EasyPrint/EasyPrint.png)
+
+**[Easy Print – projekty pro A1 s AMS Lite i bez něj, STL a návod](EasyPrint/README.md)** · [3D sestava](EasyPrint/EasyPrint.glb) · [ZIP celého repozitáře](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)
+
+Pro stavbu z pěti dílů použij pouze složku `EasyPrint`. Podle PCB vyber A (kruh Ø39,5 mm) nebo B (36 × 44,5 mm). Tři jednobarevné desky spotřebují přibližně 108 g PLA, společná tříbarevná deska přibližně 240 g. Odhady ze sliceru, zatím bez fyzického tisku.
 
 [Beatnik Eyes 0.2 – firmware a zapojení](firmware/README.md)
 
 ![Osm výrazů](firmware/eyes.png)
+
+## Alternativa: Studio 04 • 17 dílů
+
+![Beatnik C3 – Studio 04](cover.png)
 
 [Stáhnout celý projekt (ZIP)](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip) · [Návod k sestavení](CTI-ME.txt) · [Model s očima](Studio04.glb) · [Rozložená sestava](Assembly.glb)
 

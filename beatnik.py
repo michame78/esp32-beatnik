@@ -127,7 +127,7 @@ for i,s in [(-1,'L'),(1,'P')]:
 for x,z in pins:
  peg=M.cylinder(.5,2.1,1.6,quality=N).rotate((-90,0,0)).translate((x,-28.25,z))
  coat+=up(x,-29.4,z,2.1,1.2)+peg
-add('10_mikina',coat,red,(-90,0,0))
+add('10_mikina',coat,red,(90,0,0))
 shield=c(0,0,0,BORE-.3,2.1)-c(0,0,-1,WINDOW/2,4)
 add('11_clona',shield,glass)
 for name,cord in cords:add(name,cord,milk,(180,0,0))
