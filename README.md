@@ -1,10 +1,16 @@
-# Beatnik C3 • Studio 02
+![Beatnik C3 – Studio 03, náhled z CAD](cover.png)
 
-![Tři pohledy na model z CAD](Beatnik.png)
+# Beatnik C3 • Studio 03
 
-Sedící stolní figurka pro **ESP32-C3 SuperMini + GC9A01 1,28″**. Vlastní model inspirovaný [Neo od Creative Chance](https://creative-chance.com/en-eur/products/neo-deskimon), s dvojitým límcem, ekvalizéry a stopami na chodidlech. Neobsahuje jejich tiskové soubory ani software. Oči jsou ilustrace v náhledu.
+[Stáhnout celý projekt (ZIP)](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip) · [Návod k sestavení](CTI-ME.txt) · [3D model (GLB)](Beatnik.glb)
 
-**91,4 × 107 × 60,2 mm** · [montáž a zapojení](CTI-ME.txt) · [sestava GLB](Beatnik.glb) · [výchozí Studio 01](https://github.com/michame78/esp32-beatnik/tree/e8949c1414957110b85d2ab40afb127948124c43)
+Sedící stolní figurka pro **ESP32-C3 SuperMini + GC9A01 1,28″**. Vlastní model inspirovaný [Neo od Creative Chance](https://creative-chance.com/en-eur/products/neo-deskimon), s vytaženou kapucí, překříženým límcem, ekvalizéry a stopami na chodidlech. Neobsahuje jejich tiskové soubory ani software. Oči jsou ilustrace v náhledu.
+
+![Pohled zepředu, z boku a zezadu](Beatnik.png)
+
+**91,4 × 107 × 60,2 mm** · [Studio 02](https://github.com/michame78/esp32-beatnik/tree/b21bf0ca8dd89ed7ff6a973256a4ba8c1f653d85) · [výchozí Studio 01](https://github.com/michame78/esp32-beatnik/tree/e8949c1414957110b85d2ab40afb127948124c43)
+
+## Než začneš tisknout
 
 1. Vytiskni [test USB](test_USB.stl) a [A pro kruhovou PCB Ø39,5](test_A.stl) nebo [B pro PCB 36 × 44,5](test_B.stl). Ověř konektor, vývody a polohu skla.
 2. Zvol právě jednu hlavu 01A nebo 01B, k ní 02–10 včetně obou stran. Napájení USB-C; v těle je jen prostor pro volitelnou baterii, nikoli nabíjecí obvod.

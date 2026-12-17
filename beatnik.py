@@ -15,8 +15,8 @@ def rr(w,h,r,z,t):return M.batch_hull([c(i*(w/2-r),j*(h/2-r),z,r,t) for i in [-1
 def ball(a,d,h):return M.sphere(1,72).scale((a,d,h))
 parts={}
 def add(k,m,col,rot=(0,0,0)):parts[k]=(m,col,rot)
-red='#dc3026';ink='#22232b';gold='#393943';milk='#fff2dc'
-hood='#b9211e';glass='#0c1018'
+red='#e43a29';ink='#242632';gold='#343644';milk='#fff0d4'
+hood='#bd211c';glass='#0c1018'
 # Rounded helmet, flattened ear pads and seat
 cut=b(0,7,20,62,72,60)
 outer=M.batch_hull([c(0,0,0,30.5,.4),c(0,0,2.4,32.9,1),c(0,0,6,34.4,1),c(0,0,12,35,17),c(0,0,34,34.4,1),c(0,0,39,33.5,1)])^cut
@@ -44,11 +44,12 @@ add('02_zada',lid,ink,(180,0,0))
 def profile(stations):
  return M.batch_hull([c(0,0,z,r,.1) for z,r in stations])
 # Low dome printed broad base down; the center of the visor stays open.
-bead=profile([(-2.2,28.2),(-1.6,29.3),(-.1,30)])-c(0,0,-3,27,4)
+bead=profile([(-2.9,28.1),(-2.6,28.8),(-1.9,29.55),(-1,30),(-.1,30.1)])-c(0,0,-3,27.65,4)
 add('03_lem',bead,milk,(180,0,0))
-visor=profile([(-5.3,18.3),(-5,21),(-4,24),(-2.3,26),(-.1,26.8)])-c(0,0,-6,WINDOW/2,7)
+visor=profile([(-5.6,17.4),(-5.45,19.5),(-5.1,21.5),(-4.48,23.5),(-3.55,25),(-2.5,26.2),(-1.35,27),(-.1,27.4)])-c(0,0,-6,WINDOW/2,7)
 add('04_maska',visor,glass,(180,0,0))
-band=(c(0,0,15,39,11)-c(0,0,14,35,13))^b(0,37,20,90,40,30)
+band=(profile([(15,37.6),(16.4,39),(24.5,39),(25.9,37.6)])-c(0,0,14,35,13))^b(0,37,20,90,40,30)
+band-=c(0,0,19.8,40,1.4)-c(0,0,19.7,38.2,1.8)
 add('05_most',band,ink)
 # seated sweatshirt with a removable head, cable route and accessory bay
 H=M.batch_hull
@@ -67,7 +68,21 @@ for i in [-1,1]:
  coat-=H([e(i*29,-51,3,1.1,1.1,1.1),e(i*23,-48,0,1.15,1.15,1.15)])
  # Neck fold running from shoulder to centre.
  coat+=H([e(i*16,-34,5,4,4,5),e(i*4,-38,1.5,4,3.6,3.9)])
-coat=(coat^flat)-b(0,-41,22,32,28,14)-b(0,-34,14,9,14,7)
+# Two raised lobes of the hood flank the cheeks. Keep a vertical
+# insertion path, 0.55 mm radial clearance and the lid accessible.
+wrap=M()
+for i in [-1,1]:
+ wrap+=H([e(i*19,-34,11,11,8,13),e(i*26,-27,24,7.8,8.5,15)])
+ wrap+=H([e(i*18,-35,7,10,7,10),e(i*26,-30,18,8.4,6,14)])
+wrap-=c(0,0,-9,35.55,56)
+coat=(coat^flat)+wrap
+# Cross-over collar, turned cuffs and short raised drawstrings.
+for i in [-1,1]:
+ coat+=H([e(i*16,-34.5,3,4.2,4,5),e(i*3,-38.5,-.4,4.1,3.2,3.1)])
+ coat+=H([e(i*5,-39,-2,1.6,1.6,1.6),e(i*6,-46+i,-1,1.6,1.6,1.6)])
+ coat+=e(i*6,-46+i,-1,2.1,2.4,2.1)
+ coat+=e(i*24,-52,5,7.4,5.2,8.3)
+coat=coat-b(0,-41,22,32,28,14)-b(0,-34,14,9,14,7)
 for i,s in [(-1,'L'),(1,'P')]:
  def side(m):return m.rotate((0,i*90,0)).translate((31*i,0,20.5))
  pad=profile([(0,14),(1.6,15.6),(3,16.2),(5,16),(5.9,15)])
