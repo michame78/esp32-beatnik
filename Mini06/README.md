@@ -2,6 +2,8 @@
 
 # Beatnik Mini 06 • první zkušební tisk
 
+> Má modul dole jazýček se sedmi piny a celkovou výšku 45,5 mm? Použij [Mini 07](../Mini07/README.md). U Mini 06 tato deska naráží do dna.
+
 **[Stáhnout 3MF pro A1](https://github.com/michame78/esp32-beatnik/raw/refs/heads/main/Mini06/Mini06-A1-Mono.3mf)** · [Samostatné STL](STL/)
 
 Pět dílů na jedné podložce. Výška 85,4 mm, šířka 79,9 mm včetně sluchátek, hloubka 52,2 mm. Pouze pro kulatou desku displeje GC9A01, ne obdélníkovou. Model nevyžaduje pájení, pokud už mají obě desky osazené piny. Použij stávající propojky Dupont. Nezmenšuj v sliceru, zmenšily by se i otvory pro elektroniku.

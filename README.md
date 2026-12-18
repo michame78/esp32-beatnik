@@ -6,6 +6,10 @@ Beatnik se směje, špulí pusu, občas vyplázne jazyk a ve spánku mu nad ví�
 
 **[Začít se stavbou](docs/stavba.md)** · **[Stáhnout celý projekt](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)** · [Tisk na A1](EasyPrint/README.md) · [Firmware](firmware/README.md) · [English guide](docs/english.md)
 
+### [Mini 07 – oprava pro kulatý GC9A01 s výstupkem 38 × 45,5 mm](Mini07/README.md)
+
+Se sedmipinovým výstupkem použij **Mini 07**, ne hlavu Mini 06. [Měrka na 23 minut](Mini07/Mini07-Fit.3mf) · [Opravná sada](Mini07/Mini07-Repair.3mf) · [Celý model A1](Mini07/Mini07-A1-Mono.3mf)
+
 ### [Mini 06 – jednobarevný zkušební tisk pro A1](Mini06/README.md)
 
 Kulatá PCB Ø 39,5 mm, stávající kabely Dupont, pět dílů na jedné podložce. [Stáhnout 3MF](https://github.com/michame78/esp32-beatnik/raw/refs/heads/main/Mini06/Mini06-A1-Mono.3mf) · [Srovnání velikosti](Mini06/Mini06.png) · [Montáž](Mini06/README.md#složení)
