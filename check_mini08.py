@@ -41,3 +41,17 @@ for dy in [0,.25,.5,1,2,4,8,12,16,20,24,30]:
 assert (b(0,3.55,28,9,5.3,23)-back).volume()<.001
 assert (b(0,3.55,15,22,5,2.4)-back).volume()<.001
 print('Rigid C3 support, crosspiece and drop-in path OK')
+from mini08 import wall, lever
+# A square shoulder, not the ramp, has to bear the unplugging load.
+for s,arm in arms.items():
+ assert (arm.translate((0,0,.29))^head).volume()<.001
+ assert (b(s*24.4,-5,20.94,.78,6,.1)-arm).volume()<.001
+ hit=(arm.translate((0,0,.35))^head).bounding_box()
+ assert hit[3]-hit[0]>=.79
+assert (keeper.translate((0,0,.05))^guide).volume()>.1
+for y in (-15.7,5.7):
+ zone=b(25,y,18.3,6,14,6)
+ assert (wall^zone).volume()>=.8*(head^zone).volume()
+assert (wall^lever).volume()<.001 and (wall^lever.translate((0,0,.35))).volume()>.1
+for dz in range(27):assert (wall^lever.translate((-1.35,0,dz))).volume()<.001
+print('Shoulders, keeper endplay and ribbed coupon OK')

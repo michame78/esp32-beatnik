@@ -18,7 +18,7 @@ for s in (-1,1):
     # The old ring locates on two integral pins. Load ends on the old hard stops.
     x=s*22.2
     head+=c(x,Y,1.3,.91,6.12)+c(x,Y,7.4,.70,.32)
-    guide+=c(x,Y,8.35,2.13,32.1)
+    guide+=c(x,Y,8.23,2.13,32.22)
     # Rear alignment pins take side loads when plugging in the USB cable.
     for t in (-1,1):
         x,y=s*19.5,t*14.9
@@ -29,7 +29,7 @@ for s in (-1,1):
     beam=b(22.85*s,-5,28.35,1.5,6.2,24.3)
     root=H([b(22.85*s,-5,36.4,1.5,6.2,.3),b(22*s,-5,40.1,3.2,6.2,.5)])
     tooth=H([b(22.85*s,-5,16.3,1.5,6.2,.2),b(23.55*s,-5,19.65,2.9,6.2,1.9),
-             b(23.20*s,-5,20.9,2.2,6.2,.2)])
+             b(23.45*s,-5,20.9,2.7,6.2,.2)])
     arms[s]=beam+tooth+root
 back=guide+arms[1]+arms[-1]
 # Build the original sweater without the small, exposed 06 heart.
@@ -46,5 +46,7 @@ model={'01':(head,milk,(0,0,0)), '02':(back,ink,(180,0,0)),
        '03':(keeper,ink,(0,0,0)), '04':(arc,ink,(180,0,0)), '05':(hoodie,red,(90,0,0))}
 
 # A one-sided test catch in the same print orientation as the full assembly.
-wall=(head^b(23,-5,25,8,10,30))+b(23,-5,11,14,15,2)
+wall=(head^b(25,-5,25,2.8,26,30))+b(23,-5,11,14,28,2)
+# Stiffen both margins without obstructing the release window or the hook base.
+for y in (-15,5):wall+=b(27,y,25,5,4,30)
 lever=(back^b(22,-5,29.3,9,10,26.8))+b(21,-5,41.8,14,14,1.6)
