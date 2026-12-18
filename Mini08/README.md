@@ -1,6 +1,6 @@
 # Mini 08 · bez šroubků
 
-> **Oprava:** Z podložek Upgrade a A1 Mono odeber hlavu 01 a vytiskni [zesílenou hlavu Mini 09](../Mini09/Mini09-Head-A1.3mf). Původní plášť se při tisku může rozdělit. Víko 02 a zbylé díly ponech.
+> **Oprava:** Z podložek Upgrade a A1 Mono odeber hlavu 01 a vytiskni [zesílenou hlavu Mini 10](../Mini10/Mini10-Head-A1.3mf). Původní plášť se při tisku může rozdělit. Víko 02 a zbylé díly ponech.
 
 Pokud už máš Mini 07, schovej si **pojistku displeje 03 a sluchátka 04**. Vytiskni jen sadu Upgrade. Hlava 01 a víko 02 musí být obojí z Mini 08: stará hlava nemá okénka pro západky.
 

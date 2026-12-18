@@ -6,9 +6,9 @@ Beatnik se směje, špulí pusu, občas vyplázne jazyk a ve spánku mu nad ví�
 
 **[Začít se stavbou](docs/stavba.md)** · **[Stáhnout celý projekt](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)** · [Tisk na A1](EasyPrint/README.md) · [Firmware](firmware/README.md) · [English guide](docs/english.md)
 
-### [Mini 09 – zesílená hlava pro Mini 08](Mini09/README.md)
+### [Mini 10 – zesílená hlava se zkoseným lemem bez podpěr kolem displeje](Mini10/README.md)
 
-[Stáhnout náhradní hlavu pro A1](Mini09/Mini09-Head-A1.3mf). V sadách Mini 08 před tiskem vynech původní hlavu 01 a místo ní vytiskni tuto. Ostatní díly se nemění.
+[Stáhnout náhradní hlavu pro A1](Mini10/Mini10-Head-A1.3mf). V sadách Mini 08 před tiskem vynech původní hlavu 01 a místo ní vytiskni tuto. Ostatní díly se nemění.
 
 ### [Mini 08 – bez šroubků, s pevnou opěrou ESP32-C3](Mini08/README.md)
 
