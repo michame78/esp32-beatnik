@@ -6,9 +6,13 @@ Beatnik se směje, špulí pusu, občas vyplázne jazyk a ve spánku mu nad ví�
 
 **[Začít se stavbou](docs/stavba.md)** · **[Stáhnout celý projekt](https://github.com/michame78/esp32-beatnik/archive/refs/heads/main.zip)** · [Tisk na A1](EasyPrint/README.md) · [Firmware](firmware/README.md) · [English guide](docs/english.md)
 
+### [Mini 08 – bez šroubků, s pevnou opěrou ESP32-C3](Mini08/README.md)
+
+Víko drží dvě západky pod sluchátky. Srdíčko je zapuštěné do mikiny. Z Mini 07 využiješ pojistku displeje a sluchátka. [Test západky](Mini08/Mini08-Click.3mf) · [Jen víko s držákem](Mini08/Mini08-C3.3mf) · [Upgrade z Mini 07](Mini08/Mini08-Upgrade.3mf) · [Celý model A1](Mini08/Mini08-A1-Mono.3mf)
+
 ### [Mini 07 – oprava pro kulatý GC9A01 s výstupkem 38 × 45,5 mm](Mini07/README.md)
 
-Se sedmipinovým výstupkem použij **Mini 07**, ne hlavu Mini 06. [Měrka na 23 minut](Mini07/Mini07-Fit.3mf) · [Opravná sada](Mini07/Mini07-Repair.3mf) · [Celý model A1](Mini07/Mini07-A1-Mono.3mf)
+Pro variantu se šroubky a sedmipinovým výstupkem použij **Mini 07**, ne hlavu Mini 06. [Měrka na 23 minut](Mini07/Mini07-Fit.3mf) · [Opravná sada](Mini07/Mini07-Repair.3mf) · [Celý model A1](Mini07/Mini07-A1-Mono.3mf)
 
 ### [Mini 06 – jednobarevný zkušební tisk pro A1](Mini06/README.md)
 
